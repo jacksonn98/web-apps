@@ -1,1 +1,276 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel+Decorative:wght@700&family=Josefin+Sans:wght@300;500;700&family=Monoton&display=swap");
+
 /* Application styles */
+:root {
+  --casino-red: #b11226;
+  --casino-gold: #f3c865;
+  --casino-cream: #fff3d6;
+  --casino-green: #0f4d3f;
+  --casino-dark: #0b0b0f;
+  --casino-neon: #ff4fd8;
+  --casino-neon-blue: #39d5ff;
+  --casino-neon-purple: #9a5bff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Josefin Sans", "Trebuchet MS", sans-serif;
+  color: var(--casino-cream);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(57, 213, 255, 0.25), transparent 40%),
+    radial-gradient(circle at 80% 15%, rgba(154, 91, 255, 0.35), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(255, 79, 216, 0.2), transparent 55%),
+    linear-gradient(180deg, #050307 0%, #090013 45%, #12061c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px 48px;
+}
+
+.casino {
+  width: min(860px, 100%);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(57, 213, 255, 0.12), transparent 50%),
+    radial-gradient(circle at 90% 0%, rgba(255, 79, 216, 0.18), transparent 45%),
+    linear-gradient(145deg, rgba(10, 8, 20, 0.96), rgba(6, 6, 16, 0.98));
+  border: 2px solid rgba(57, 213, 255, 0.6);
+  border-radius: 24px;
+  padding: 32px 28px 36px;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.55),
+    0 0 35px rgba(57, 213, 255, 0.25),
+    0 0 60px rgba(255, 79, 216, 0.2),
+    inset 0 0 0 2px rgba(57, 213, 255, 0.2),
+    inset 0 0 35px rgba(0, 0, 0, 0.65);
+  position: relative;
+  overflow: hidden;
+}
+
+.casino::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.03),
+      rgba(255, 255, 255, 0.03) 6px,
+      transparent 6px,
+      transparent 12px
+    );
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.casino__header {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.casino__badge {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--casino-neon-purple), var(--casino-neon));
+  color: var(--casino-cream);
+  font-family: "Cinzel Decorative", "Times New Roman", serif;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  box-shadow:
+    0 0 15px rgba(255, 79, 216, 0.45),
+    0 0 30px rgba(57, 213, 255, 0.35);
+}
+
+.casino__header h1 {
+  margin: 18px 0 6px;
+  font-family: "Monoton", "Bebas Neue", sans-serif;
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  letter-spacing: 4px;
+  color: var(--casino-neon-blue);
+  text-shadow:
+    0 0 12px rgba(57, 213, 255, 0.9),
+    0 0 30px rgba(154, 91, 255, 0.55),
+    0 0 50px rgba(255, 79, 216, 0.35);
+}
+
+.casino__subtitle {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(57, 213, 255, 0.7);
+}
+
+.casino__board {
+  margin-top: 28px;
+  padding: 26px 24px 30px;
+  background:
+    linear-gradient(135deg, rgba(8, 8, 20, 0.92), rgba(12, 10, 28, 0.98));
+  border-radius: 18px;
+  border: 1px solid rgba(57, 213, 255, 0.25);
+  box-shadow:
+    inset 0 0 25px rgba(0, 0, 0, 0.6),
+    0 18px 30px rgba(0, 0, 0, 0.55),
+    0 0 25px rgba(154, 91, 255, 0.25);
+  position: relative;
+  z-index: 1;
+}
+
+.casino__readout {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.casino__stat {
+  flex: 1 1 160px;
+  background: rgba(7, 6, 18, 0.75);
+  border: 1px solid rgba(57, 213, 255, 0.2);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: inset 0 0 18px rgba(57, 213, 255, 0.12);
+}
+
+.casino__stat span {
+  display: block;
+  font-size: 0.8rem;
+  color: rgba(57, 213, 255, 0.7);
+}
+
+.casino__stat strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 2rem;
+  font-family: "Bebas Neue", sans-serif;
+  color: var(--casino-cream);
+  text-shadow: 0 0 12px rgba(57, 213, 255, 0.6);
+}
+
+.casino__dice {
+  margin: 26px 0 18px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.casino__dice img {
+  width: clamp(88px, 20vw, 130px);
+  height: auto;
+  border-radius: 12px;
+  background: radial-gradient(circle at top, #ffffff, #dcdcdc);
+  padding: 10px;
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.4),
+    0 0 25px rgba(57, 213, 255, 0.35),
+    0 0 35px rgba(255, 79, 216, 0.3);
+  transform: rotate(-2deg);
+}
+
+.casino__dice img + img {
+  transform: rotate(3deg);
+}
+
+.casino__total {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  font-family: "Cinzel Decorative", serif;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: rgba(255, 243, 214, 0.85);
+}
+
+.casino__total strong {
+  font-size: 2.6rem;
+  color: var(--casino-neon);
+  text-shadow:
+    0 0 10px rgba(255, 79, 216, 0.8),
+    0 0 25px rgba(255, 79, 216, 0.5),
+    0 0 35px rgba(57, 213, 255, 0.35);
+}
+
+.casino__cta {
+  display: inline-block;
+  margin: 0 auto;
+  padding: 12px 32px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--casino-neon-blue), var(--casino-neon));
+  color: #090015;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow:
+    0 12px 20px rgba(0, 0, 0, 0.35),
+    inset 0 0 12px rgba(255, 255, 255, 0.3),
+    0 0 25px rgba(57, 213, 255, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.casino__cta:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 18px 30px rgba(0, 0, 0, 0.45),
+    0 0 25px rgba(255, 79, 216, 0.45),
+    0 0 35px rgba(57, 213, 255, 0.35);
+}
+
+.casino__marquee {
+  margin-top: 26px;
+  display: flex;
+  gap: 18px;
+  padding: 10px 0 0;
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(57, 213, 255, 0.65);
+  overflow: hidden;
+}
+
+.casino__marquee span {
+  white-space: nowrap;
+  animation: marquee 8s linear infinite;
+}
+
+.casino__marquee span:nth-child(even) {
+  color: var(--casino-neon);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-120%);
+  }
+}
+
+@media (max-width: 600px) {
+  .casino {
+    padding: 26px 18px 32px;
+  }
+
+  .casino__readout {
+    flex-direction: column;
+  }
+
+  .casino__total {
+    flex-direction: column;
+  }
+}
